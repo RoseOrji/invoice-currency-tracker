@@ -1,75 +1,33 @@
-# React + TypeScript + Vite
+# Smart Freelance Invoice & Multi-Currency Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A client-side freelance invoice generator and multi-currency tracker built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**. Designed to streamline billing across currencies while demonstrating clean TypeScript domain modeling, pure calculation utilities, custom hooks, and modular UI components.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Strict TypeScript Domain Models (`src/types/invoice.ts`):** Strongly typed `Invoice`, `LineItem`, `CurrencyCode`, `InvoiceStatus`, and exchange-rate API response interfaces.
+- **Pure Calculation & Conversion Utilities (`src/utils/calculation.ts`):** Handles line-item subtotals, pre-tax discounts, tax calculation, input clamping, two-step cross-currency conversion, and `Intl.NumberFormat` currency formatting.
+- **Custom Hooks (`src/hooks/`):**
+  - `useExchangeRate`: Fetches live USD-based rates with a 6-hour `localStorage` cache and offline fallback rates.
+  - `useLocalStorage`: Generic hook syncing saved invoices to `localStorage` safely.
+- **Modular UI & Print Support (`src/components/`):** Live invoice editor, multi-currency preview with print/PDF styling, reusable `CurrencySelect`, `StatusBadge`, and `LineItemsEditor` components, and status-filtered invoice history.
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+````text
+src/
+├── components/
+│   ├── CurrencySelect.tsx
+│   ├── InvoiceForm.tsx
+│   ├── InvoiceHistory.tsx
+│   ├── InvoicePreview.tsx
+│   ├── LineItemsEditor.tsx
+│   └── StatusBadge.tsx
+├── hooks/
+│   ├── useExchangeRate.ts
+│   └── useLocalStorage.ts
+├── types/
+│   └── invoice.ts
+├── utils/
+│   ├── calculation.ts
+│   └── calculation.test.ts
+└── App.tsx````
